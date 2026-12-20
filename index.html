@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEN Bot — Asisten WhatsApp &amp; Game Center by BertDev</title>
+  <link rel="icon" type="image/png" href="./zen-logo.png" />
+  <style>
+    :root {
+      --bg: #07080f;
+      --bg-card: rgba(18, 22, 38, 0.84);
+      --border: rgba(139, 92, 246, 0.25);
+      --accent: #8b5cf6;
+      --accent-2: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.20), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: 0.2s;
+    }
+    nav a:hover {
+      border-color: var(--accent);
+      background: rgba(139, 92, 246, 0.16);
+    }
+    .hero {
+      text-align: center;
+      padding: 54px 12px 42px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, #ffffff, #c4b5fd 50%, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 34px 0 16px;
+      color: #f8fafc;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .card-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .card a {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #a78bfa;
+      text-decoration: none;
+    }
+    .card a:hover { color: #38bdf8; }
+    .cmd-chip {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      color: #ddd6fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+    footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .social-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .social-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .social-links a:hover { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./zen-logo.png" alt="ZEN Bot Logo" />
+        <div>
+          <div class="brand-title">ZEN WhatsApp Bot</div>
+          <div class="brand-sub">Powered by BertDev</div>
+        </div>
+      </a>
+      <nav>
+        <a href="./games/index.html">🎮 Game Center</a>
+        <a href="./gamepad.html">🕹️ Gamepad</a>
+        <a href="./trading.html">📈 Trading</a>
+        <a href="https://wa.me/6288740494525" target="_blank" rel="noopener">💬 Hubungi Owner</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">✨ Asisten WhatsApp Otomatis • Fast &amp; Modern</div>
+      <h1>ZEN Bot &amp; Web Game Center</h1>
+      <p>
+        Asisten WhatsApp serba bisa buatan <strong>BertDev</strong> — stiker audio, stiker Brat animasi, enhancer foto/video HD &amp; HDR, scanner QR/QRIS, AI gratis, plus 17 game HTML siap main langsung di browser.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/6288740494525" target="_blank" rel="noopener">
+          💬 Chat Owner di WhatsApp
+        </a>
+        <a class="btn btn-secondary" href="./games/index.html">
+          🎮 Buka Game Center (17 Game)
+        </a>
+      </div>
+    </section>
+
+    <h2 class="section-title">Fitur Unggulan ZEN Bot</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🔊</div>
+        <h3>Audio Sticker</h3>
+        <p>Ubah foto, stiker, atau video (hingga 30 detik) menjadi stiker bersuara yang tajam dan cepat.</p>
+        <span class="cmd-chip">.saudio / .stcaudio</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <h3>Brat &amp; iQC Sticker</h3>
+        <p>Stiker teks Brat animasi berkilau serta stiker iPhone Fake Quoted Chat langsung di WhatsApp.</p>
+        <span class="cmd-chip">.bratvid5 • .iqcsticker</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">📸</div>
+        <h3>HD &amp; HDR Enhancer</h3>
+        <p>Tingkatkan kejernihan foto &amp; video hingga 1080p–2K dengan pemrosesan aman rasio asli.</p>
+        <span class="cmd-chip">.hd • .hdr</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧾</div>
+        <h3>Scan QR &amp; QRIS</h3>
+        <p>Baca isi QR Code dan detail merchant QRIS (nama, kota, kode pos, nominal, kategori).</p>
+        <span class="cmd-chip">.scanqr</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI Gratis &amp; Utilitas Grup</h3>
+        <p>Ringkasan, terjemahan, coding, auto read view-once, recap obrolan, reminder, dan split bill.</p>
+        <span class="cmd-chip">.ringkas • .recap • .readviewonce</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎮</div>
+        <h3>Game Chat &amp; Web HTML</h3>
+        <p>Main Tic-Tac-Toe tombol langsung di WA atau jelajahi 17 game HTML arcade di web.</p>
+        <span class="cmd-chip">.ttt2 • .playbtn</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Portal Publik ZEN</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🎮</div>
+        <h3>Game Center</h3>
+        <p>17 game HTML5 seru: Kuro Slash, Speedy Dash, Neon Flappy, Block Blast, Crossy Road, dan lainnya.</p>
+        <a href="./games/index.html">Mainkan sekarang →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">🕹️</div>
+        <h3>Virtual Gamepad</h3>
+        <p>Tampilan kontroler interaktif yang dirancang nyaman untuk layar sentuh HP maupun desktop.</p>
+        <a href="./gamepad.html">Buka Gamepad →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Trading View</h3>
+        <p>Halaman simulasi &amp; pemantauan grafik bergaya modern tanpa membuka panel admin bot.</p>
+        <a href="./trading.html">Lihat Trading →</a>
+      </div>
+    </div>
+
+    <footer>
+      <div>&copy; 2026 <strong>ZEN Bot</strong> by <strong>BertDev</strong>. All rights reserved.</div>
+      <div class="social-links">
+        <a href="https://wa.me/6288740494525" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.tiktok.com/@nbert67" target="_blank" rel="noopener">TikTok @nbert67</a>
+        <a href="https://www.instagram.com/albertttttt67?bqrl=MWc3endkOThwM3N5Zw==" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:Bertdevzen@gmail.com">Support BertDevZEN</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
